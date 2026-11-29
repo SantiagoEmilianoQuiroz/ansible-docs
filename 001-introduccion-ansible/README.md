@@ -37,3 +37,32 @@ Ansible es un producto de tipo Open Source que **permite gestionar la configurac
 
 ### Salt:
 - es un entorno Open Source promovido por Vmware. está basado en Python y YAML
+
+## Arquitectura y componentes
+
+![alt text](image.png)
+
+### **Control Nodes :**
+- Son los servidores desde los que se ejecuta Ansible y se lanzan los comandos contra los servidores gestionados .
+- Funcionan sobre entornos Linux , aunque puedo utilizar el módulo WSL De Windows para que funcionen dentro de Windows Server.
+
+
+### **Manages Nodes:**
+- Son los servidores que van a ser gestionados por Ansible.
+- Esstos servidores se encuentran reflejados dentro de un inventario, que nos permite agruparlos y manipularlos de forma sencilla.
+
+### **Inventario:**
+- Son los ficheros donde incluimos los nodos gestionados , sus agrupaciones y otras características.
+- Este fichero puede ser totalmente estático , es decir escrito a mano y manipulado a mano o puede ser dinámico , generado a través de scripts 
+
+### **PlayBooks y Plays:**
+- Un “Play” ejecuta una serie de tareas en los nodos gestionados.
+- Son ficheros creados en formato YAML
+- Son de tipo declarativo y por lo tanto de fácil utilización y mantenimiento.
+- Puedo agrupar varios Plays dentro de lo que se denomina un PlayBook
+
+### **Módulos:**
+- Son scripts independientes que podemos ejecutar dentro de un playbook
+- Básicamente se trata de librerías con acciones.
+- Estos módulos se copian y ejecutan en cada nodo gestionado para ejecutar la acción que se ha definido en la tarea correspondiente
+- Hay distintos tipos de módulos para distintas necesidades 
