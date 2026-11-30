@@ -25,10 +25,29 @@
 
 - Distribución normal, con un conjunto de módulos, plugins, playbooks, etc.
 
-## Instalar Ansible con pip
+## Instalar Ansible en Debian
 
-## Instalar Ansible en Ubuntu
+1. **Actualizar repositorios**
 
-## Instalar Ansible en Fedora
+```
+sudo apt update && sudo apt upgrade -y
 
-## Documentacion y recursos
+```
+
+2. **Instalar Ansible desde el repositorio oficial**
+
+```
+sudo apt install ansible -y
+
+# Solo para el nuecleo minimo
+sudo apt install ansible-core -y
+
+```
+
+3. **Verificar la instalacion**
+
+```
+ansible --version
+
+```
+
