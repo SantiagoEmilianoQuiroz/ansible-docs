@@ -83,9 +83,59 @@ interpreter_python = auto_silent
 
 ## Ejemplo con varias maquinas
 
-Para crear las maquinas virtuales de este ejercicio se utilizara el laboratorio de base que se encuentra en la raiz del proyecto
+Para crear las maquinas virtuales de este ejercicio se utilizara el laboratorio de base que se encuentra en el siguiente link `https://github.com/SantiagoEmilianoQuiroz/base-lab-ansible`
+
+```
+# Para llamar a todas las maquinas
+ansible all -m ping
+
+# Para llamar a una maquina en especial
+ansible -i ubuntu -m ping
+
+```
 
 ## Coamandos ad-hoc
+
+Son comandos que ejecutan de manera rapida una instruccion hacia las maquinas remotas, el problema de estos comandos es que no son reutilizables. Son utiles para pruebas rapidas
+
+
+### `command`
+
+El módulo command (o ansible.builtin.command) en Ansible ejecuta comandos directamente en los servidores destino sin pasar por un shell (sh/bash). Es el módulo por defecto cuando ejecutas comandos ad-hoc sin indicar -m.
+
+**Características clave:**
+
+-  **Más seguro y predecible**: al no invocar un shell, no interpreta variables de entorno del shell ni caracteres especiales de expansión, reduciendo riesgos de inyección.
+
+- **Sin tuberías ni redirecciones**: no admite |, >, <, && ni ;. Si necesitas eso, usa ansible.builtin.shell.
+
+-  **No es idempotente por sí solo**: Ansible asume que hubo un cambio (changed) salvo que uses opciones como creates o removes para condicionar su ejecución.
+
+```
+ansible ubuntu -m command -a "ls -l /"
+
+```
+
+### `shell`
+
+El módulo shell (o ansible.builtin.shell) ejecuta comandos a través de un intérprete de comandos (shell) en el nodo remoto, por defecto /bin/sh. Se usa cuando necesitas funcionalidades propias de la terminal que el módulo command no soporta.
+
+**Diferencias principales frente a `command`**
+
+- Soporta operadores de shell: Puedes encadenar comandos y manipular salidas usando tuberías (|), redirecciones (>, >>, <), operadores lógicos (&&, ||) y punto y coma (;).
+
+- Interpreta variables de entorno: Expande variables del sistema remoto como $HOME, $PATH o comodines como *.
+
+- Mayor riesgo de seguridad: Al pasar por un shell, es vulnerable a inyección de comandos si incluyes variables externas sin filtrar (se recomienda usar el filtro | quote de Jinja2).
+
+- Intérprete personalizable: Puedes cambiar el shell por defecto (por ejemplo, a /bin/bash) usando el parámetro executable.
+
+```
+ansible ubuntu-01 -m shell -a "ls -l / | grep p"
+
+```
+
+
 ## Recuperar configuracion del sustema. Modulo Setup
 ## Copiando ficheros. Copy
 ## Paquetes del sistema. Yum y Service
