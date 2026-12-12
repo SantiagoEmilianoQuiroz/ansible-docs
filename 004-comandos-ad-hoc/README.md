@@ -156,6 +156,40 @@ ansible ubuntu-01 -m setup
 ```
 
 ## Copiando ficheros. Copy
+
+El módulo copy (o ansible.builtin.copy) transfiere archivos o directorios desde el nodo de control (tu máquina) hacia los servidores remotos. También permite escribir texto directamente en un archivo destino y gestionar sus permisos en una sola tarea.
+
+
+**Características clave**
+
+- **Totalmente idempotente**. Verifica la suma de comprobación (checksum) del archivo destino. Solo realiza la transferencia si el contenido cambió o si el archivo no existe.
+
+- **Gestión de permisos y propietarios**. Permite definir owner, group y mode (por ejemplo, '0644') al momento de copiar.
+
+- **Respaldos y validación**. Con backup: true guarda una copia con marca de tiempo antes de sobrescribir. Con validate ejecuta un comando de prueba (como visudo -cf %s) antes de aplicar el archivo final.
+
+- **Copia interna en el remoto**. Si usas remote_src: true, busca el archivo de origen dentro del propio servidor destino en lugar del nodo de control.
+
+```
+ansible debian -m copy -a "src=prueba.txt dest=/tmp/prueba.txt"
+
+```
+
+
+**Desglose pieza por pieza**
+
+- **ansible**: Es el binario principal para ejecutar tareas puntuales (ad-hoc) directamente desde la terminal sin necesidad de escribir un archivo playbook en YAML.
+
+- **debian**: Es el patrón de objetivos (target). Le indica a Ansible que ejecute la acción únicamente sobre los hosts o el grupo llamado debian definidos en tu archivo de inventario.
+
+- **-m copy**: Especifica el módulo que se va a utilizar. En este caso llama al módulo copy (forma corta de ansible.builtin.copy) encargado de transferir archivos.
+
+- **-a "..."**: Pasa los argumentos que necesita el módulo copy para funcionar.
+
+- **src=prueba.txt**: Define el origen (source). Busca el archivo prueba.txt dentro de tu directorio de trabajo actual en el nodo de control (la máquina desde donde lanzas el comando).
+
+- dest=/tmp/prueba.txt: Define el destino (destination). Indica la ruta exacta y el nombre con el que se guardará el archivo dentro de cada servidor remoto.
+
 ## Paquetes del sistema. Yum y Service
 ## Practica. Instalar Apache en un debian
 ## Escalada de privilegios
