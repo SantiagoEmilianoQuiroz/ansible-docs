@@ -137,6 +137,24 @@ ansible ubuntu-01 -m shell -a "ls -l / | grep p"
 
 
 ## Recuperar configuracion del sustema. Modulo Setup
+
+El módulo setup (o ansible.builtin.setup) recopila información detallada del sistema remoto (llamada facts o hechos) en formato JSON para que puedas usarla como variables en tus tareas. Es el módulo que Ansible ejecuta automáticamente al iniciar cualquier playbook cuando gather_facts: true está activo.
+
+**Características clave**
+
+- **Inventario de hardware y software**. Extrae datos como el sistema operativo, versión del kernel, direcciones IP, memoria RAM, procesadores, discos y variables de entorno.
+
+- **Modo de solo lectura**. No realiza cambios en el servidor destino y siempre devuelve el estado SUCCESS o ok.
+
+- **Filtrado y rendimiento**. Permite limitar qué datos recolectar mediante los parámetros filter y gather_subset para acelerar la ejecución en infraestructuras grandes.
+
+- **Soporte para hechos locales**. Lee archivos .fact personalizados (en formato JSON, INI o ejecutables) ubicados en /etc/ansible/facts.d en el nodo remoto.
+
+```
+ansible ubuntu-01 -m setup
+
+```
+
 ## Copiando ficheros. Copy
 ## Paquetes del sistema. Yum y Service
 ## Practica. Instalar Apache en un debian
